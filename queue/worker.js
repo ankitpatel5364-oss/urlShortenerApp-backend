@@ -48,10 +48,9 @@ const worker = () => {
         });
       }
 
-       await timeModal.create({
+      await timeModal.create({
         url_id: url_id,
       });
-
     } catch (err) {
       console.log("❌ Worker error:", err.message);
     }
