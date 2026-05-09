@@ -1,6 +1,6 @@
 const { default: axios } = require("axios");
 const { redisClient } = require("../config/redis");
-const Url = require("../models/Url");
+const Url = require("../models/url");
 const Location = require("../models/location");
 const timeModal = require("../models/timeModal");
 const mongoose = require("mongoose");
@@ -10,7 +10,6 @@ const getChartData = async (req, res) => {
   try {
     const { type, shortUrl } = req.query;
     const urlData = await Url.findOne({ shortCode: shortUrl });
-    // const urlData = await timeModal.findOne({url_id: urlData._id });
     if (!urlData) {
       return res.status(404).json({ error: "URL not found" });
     }
